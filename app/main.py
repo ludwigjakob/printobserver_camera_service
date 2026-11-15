@@ -1,9 +1,11 @@
 import time
 
 from app.services.camera_service import CameraService
+from app.services.temperature_service import TemperatureService
 
 
 camera = CameraService()
+temperature = TemperatureService()
 
 print(
     "PrintObserver Camera Service started",
@@ -13,9 +15,7 @@ print(
 while True:
 
     try:
-
         camera.update_latest()
-
         camera.update_status()
 
         print(
@@ -24,9 +24,25 @@ while True:
         )
 
     except Exception as e:
-
         print(
-            f"Error: {e}",
+            f"Camera error: {e}",
+            flush=True
+        )
+
+    try:
+        temperature_status = temperature.update_status()
+        print(
+            f"Temperature: {temperature_status['status']}"
+            + (
+                f" ({temperature_status['temperature_c']} °C)"
+                if temperature_status["temperature_c"] is not None
+                else f" ({temperature_status['error']})"
+            ),
+            flush=True
+        )
+    except Exception as e:
+        print(
+            f"Temperature service error: {e}",
             flush=True
         )
 

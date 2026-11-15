@@ -17,7 +17,9 @@ docker run \
   -d \
   --restart=always \
   --name $NAME \
+  -e PRINTOBSERVER_DATA=/data \
   -v /home/printobserver/data:/data \
+  -v /sys/bus/w1/devices:/sys/bus/w1/devices:ro \
   $NAME
 
 echo "Container logs:"
